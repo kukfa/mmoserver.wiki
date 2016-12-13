@@ -42,7 +42,12 @@ Packet structure:
       * Note: Need to combine these with the 8 decrypted password bytes above
 
 ## RequestServerList
-Text
+Requests the list of game servers.
+
+Packet structure:
+  1. [1] Packet type (05)
+  2. [8] Session key
+  3. [7] Null bytes
 
 ## RequestServerLogin
 Text
