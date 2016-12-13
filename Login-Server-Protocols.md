@@ -71,7 +71,24 @@ Packet structure:
     * `00 00 00 00 00 00 00 00 EA 03 00 00 00 00 00 00 00 00 00 00 02 00 00 00`
 
 ## LoginFail
-Text
+Denies the client's login request.
+
+Reasons:
+  * 01 -> Cancels login with "Error connecting to server" message
+  * 02 -> Invalid username or password
+  * 03 -> Invalid username or password
+  * 04 -> Cancels login with "Error connecting to server" message
+  * 05 -> Cancels login with "Error connecting to server" message
+  * 07 -> Account is already logged in
+  * 09 -> Cancels login with "Error connecting to server" message
+  * 10 -> Cancels login with "Error connecting to server" message
+  * 12 -> Cancels login with "Error connecting to server" message
+  * 13 -> Cancels login with "Error connecting to server" message
+
+Packet structure:
+  1. [1] Packet type (01)
+  2. [1] Reason
+  3. [6] Null bytes
 
 ## ServerList
 Text
