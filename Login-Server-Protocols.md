@@ -96,7 +96,22 @@ Packet structure:
   3. [6] Null bytes
 
 ## ServerList
-Text
+Returns the list of game servers and their status.
+
+Packet structure:
+  1. [1] Packet type (04)
+  2. [1] Total number of game servers 
+  3. [1] Last game server used
+  4. [16 * # servers] The following is repeated for each server:
+    1. [1] Server ID
+    2. [4] Game server IP address, big-endian order
+    3. [4] Game server port, little-endian order
+    4. [1] Age limit (?)
+    5. [1] PvP (1 if PvP server, 0 otherwise)
+    6. [2] Current number of players
+    7. [2] Max number of players
+    8. [1] Online (1 if server should be listed, 0 otherwise)
+  5. [Variable] Enough null-bytes to bring the total packet size to a multiple of 8
 
 ## PlayOK
 Text
