@@ -50,8 +50,15 @@ Text
 
 # Server Packets
 The following packets are used by the server:
+
 ## InitPacket
-Text
+Sends a session ID (?) and the protocol version (785a) to the client. Note: This is a special packet that does not use a checksum.
+
+Packet structure:
+  1. [1] Packet type (00)
+  2. [4] Session ID (?)
+  3. [4] Protocol version, little-endian
+
 
 ## LoginOK
 Text
