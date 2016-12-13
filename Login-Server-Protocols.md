@@ -119,7 +119,37 @@ Packet structure:
   5. [Variable] Enough null-bytes to bring the total packet size to a multiple of 8
 
 ## PlayOK
-Text
+Approves the client's request to connect to a game server.
+
+Packet structure:
+  1. [1] Packet type (07)
+  2. [8] Session key
+  3. [7] `01` followed by 6 null-bytes
 
 ## PlayFail
-Text
+Denies the client's request to connect to a game server.
+
+Reasons:
+  * 01 -> Cancels with "Error connecting to server" message
+  * 02 -> Cancels with "Error connecting to server" message
+  * 03 -> Cancels with "Error connecting to server" message
+  * 04 -> Cancels with "Error connecting to server" message
+  * 0f -> Cancels with "Error connecting to server" message
+
+Packet structure:
+  1. [1] Packet type (06)
+  2. [1] Reason
+
+## AccountKicked
+Notifies the client their account has been banned.
+
+Reasons:
+  * 01 -> Access denied (prints message about beta access timeframes)
+  * 08 -> Blocked
+  * 10 -> Blocked
+  * 20 -> Blocked
+
+Packet structure:
+  1. [1] Packet type (02)
+  2. [1] Reason
+  3. [6] Null-bytes
