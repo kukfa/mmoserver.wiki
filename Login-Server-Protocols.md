@@ -61,7 +61,14 @@ Packet structure:
 
 
 ## LoginOK
-Text
+Approves the client's login request and allows it to move to the next stage.
+
+Packet structure:
+  1. [1] Packet type (03)
+  2. [8] Session key
+  3. [24] Unknown data
+    * Note: This data takes a specific form
+    * `00 00 00 00 00 00 00 00 EA 03 00 00 00 00 00 00 00 00 00 00 02 00 00 00`
 
 ## LoginFail
 Text
