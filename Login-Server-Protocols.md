@@ -23,3 +23,47 @@ Each packet begins with a 2-byte field for the packet length, in little-endian o
   6. [C] RequestServerLogin
   7. [S] PlayOK -or- PlayFail
   8. (Client disconnects from login server and connects to game server)
+
+# Client Packets
+The following packets are used by the client:
+
+## RequestAuthLogin
+Used to send the username and password to the server. Expects either LoginOK or LoginFail in response.
+
+Note: Game HTML-encodes the `&` and `<` characters, which takes extra space. Credentials are ASCII-only, not Unicode.
+
+Packet structure:
+  1. [1] Packet type (00)
+  2. [30] Credentials, comprised of:
+    1. [24] DES encrypted credentials
+      1. [14] Username
+      2. [10] Password
+    2. [6] Unencrypted password bytes that spill over 8-byte block size for encryption (sigh)
+      * Note: Need to combine these with the 8 decrypted password bytes above
+
+## RequestServerList
+Text
+
+## RequestServerLogin
+Text
+
+
+# Server Packets
+The following packets are used by the server:
+## InitPacket
+Text
+
+## LoginOK
+Text
+
+## LoginFail
+Text
+
+## ServerList
+Text
+
+## PlayOK
+Text
+
+## PlayFail
+Text
