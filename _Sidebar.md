@@ -1,3 +1,3 @@
 * Protocols
-  *Login server
-  *Character selection
+  * Login server
+  * Character selection
