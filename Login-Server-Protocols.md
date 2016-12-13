@@ -1,6 +1,6 @@
 The login server uses an old version of the [Lineage II login server protocols](http://fursoffers.narod.ru/Packets.htm), version 785a. Some of the details (e.g. error messages) have been adapted to fit the game.
 
-Packets to and from the login server are encrypted using the Blowfish algorithm in ECB mode with a static key (`[;'.]94-31==-%&@!^+]`). Additionally, usernames and passwords are encrypted using the DES algorithm in ECB mode with a static key (`TEST` followed by 4 null-bytes). A checksum algorithm is used to guarantee message integrity.
+Packets to and from the login server are encrypted using the Blowfish algorithm in ECB mode with a static key (`[;'.]94-31==-%&@!^+]`). Additionally, usernames and passwords are encrypted using the DES algorithm in ECB mode with a static key (`TEST` followed by 4 null-bytes). A checksum algorithm is used to check message integrity.
 
 Each packet begins with a 2-byte field for the packet length, in little-endian order. This is followed by an encrypted blob containing the packet data. Once decrypted, the data consists of a single byte identifying the packet type, followed by the corresponding data for that packet, and the checksum of the data at the end.
 
@@ -14,6 +14,7 @@ Each packet begins with a 2-byte field for the packet length, in little-endian o
 
 # Typical Login Sequence
 [Sender] Packet type
+  1. (Client initiates TCP connection)
   1. [S] Init
   2. [C] RequestAuthLogin
   3. [S] LoginOK -or- LoginFail
