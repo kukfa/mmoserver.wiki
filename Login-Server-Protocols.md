@@ -50,7 +50,12 @@ Packet structure:
   3. [7] Null bytes
 
 ## RequestServerLogin
-Text
+Request to connect to a game server. Expects either PlayOK or PlayFail in response.
+
+Packet structure:
+  1. [1] Packet type (02)
+  2. [8] Session key
+  3. [1] Server ID
 
 
 # Server Packets
