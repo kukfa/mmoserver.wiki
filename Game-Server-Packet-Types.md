@@ -1,6 +1,6 @@
 This page keeps track of the different packet types that have been discovered in the game client. Documentation for the actual usage of these packets (e.g. character selection, zone loading...) can be found on other pages.
 
-# Packet Structures
+# Sending Packets
 So far, there are 4 different structures used to send a packet. 3 of these involve compressing the packet data with Zlib at the default compression level.
 
 ## Zlib Packet 1
@@ -34,3 +34,121 @@ Packet 4 is uncompressed, and is structured as follows:
   2. [3] Unknown data
   3. [4] Length of data (little-endian)
   4. [Variable] Packet data
+
+
+# Packet Types
+The following packet types have been discovered in the game client:
+
+## Type 02
+Uses Packet4
+
+Valid ChannelTypes:
+  * 03: Unknown
+  * 04 followed by 00: Connected
+  * 04 followed by 01: Disconnected
+  * 04 followed by 02: CharacterCreated
+  * 04 followed by 03: GotCharacter
+  * 04 followed by 04: Character Creation
+  * 04 followed by 05: ?? (sends 0900 packet)
+  * 06: Unknown
+  * 07: Unknown
+  * 09: Unknown
+  * 0a: TradeRequested
+  * 0d: Load into zone
+
+Structure:
+  1. [3] Unknown data
+  2. [1] ChannelType
+  3. [Variable] Channel data
+
+## Type 04
+Uses Packet4
+
+Structure:
+  * ???
+
+## Type 06
+Uses Packet4
+
+Structure:
+  * ???
+
+## Type 08
+Uses ZlibPacket1
+
+Structure:
+  * ???
+
+## Type 0a
+Uses ZlibPacket3
+
+Valid ChannelTypes:
+  * 03: Unknown
+  * 04: Unknown
+  * 06: Unknown
+  * 07: Unknown
+  * 09: Unknown
+  * 0a: TradeRequested
+  * 0d: Load into zone
+
+Structure:
+  1. [1] ChannelType
+  2. [Variable] Channel data
+
+## Type 0c
+Uses ZlibPacket2
+
+Structure:
+  * ???
+
+## Type 0e
+Uses ZlibPacket1
+
+Structure:
+  * ???
+
+## Type 10
+Uses Packet4
+
+Structure:
+  * ???
+
+## Type 12
+Uses ZlibPacket2
+
+Structure:
+  * ???
+
+## Type 14
+Uses ZlibPacket2
+
+Structure:
+  * ???
+
+## Type 16
+Uses ZlibPacket2
+
+Structure:
+  * ???
+
+## Type 18
+Uses ZlibPacket1
+
+Structure:
+  * ???
+
+## Type 1a
+Uses ZlibPacket3
+
+Valid ChannelTypes:
+  * 04: Unknown
+  * 06: Unknown
+  * 07: Unknown
+  * 09: Unknown
+  * 0a: TradeRequested
+  * 0d: Load into zone
+  * 0f: Unknown
+
+Structure:
+  1. [1] ChannelType
+  2. [Variable] Channel data
