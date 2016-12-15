@@ -1,0 +1,46 @@
+The character selection process is the first thing to happen after the client disconnects from the login server and connects to the game server. The majority of the character selection functionality uses [PacketType 02](https://github.com/kukfa/mmoserver/wiki/Game-Server-Packet-Types#type-02), ChannelType 04. Below are the specific channel types with their associated functions:
+  * 0400: "Connected" packet
+  * 0401: "Disconnected" packet
+  * 0402: "CharacterCreated" packet
+  * 0403: "GotCharacter" packet
+  * 0404: Character creation
+  * 0405: Unknown
+
+Typical packet sequence:
+
+[Sender] Packet
+  1. (Client connects to game server)
+  2. [C] [PacketType 01](https://github.com/kukfa/mmoserver/wiki/Game-Server-Packet-Types#type-01)
+  3. [S] Init packets
+  4. [C] Connected packet
+  5. [S] Connected packet
+  6. [C] Empty GotCharacter packet
+  7. (At this point, the server can send other character selection packets as needed. Options include:)
+    * GotCharacter, to send a character
+    * Character creation, to enter character creation screen
+    * Disconnect, to cancel
+
+# Init
+Two separate packets that are sent before any other character selection packets. Its purpose is believed to be for 'authorizing' the client's connection.
+
+Structure:
+  1. [Packet08](https://github.com/kukfa/mmoserver/wiki/Game-Server-Packet-Types#type-08)
+    * Data: 03 followed by random data (I use 0xBAADF00D)
+  2. [Packet02] (https://github.com/kukfa/mmoserver/wiki/Game-Server-Packet-Types#type-02)
+    * Data: 000300 (This is the 'unknown data' at the beginning, not the channel data)
+
+# Connected
+Sent by both sides to initiate the character selection process. Must be sent before any of the other character selection packets.
+
+Structure:
+  * No additional data necessary (just send ChannelType)
+
+# Disconnected
+Structure:
+  * No additional data necessary (just send ChannelType)
+
+# CharacterCreated
+
+# GotCharacter
+
+# Character creation
