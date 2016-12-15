@@ -99,9 +99,39 @@ A class is serialized as follows:
   7. [4] GCObject property value, little-endian
   * Repeat 7 and 8 for all properties
 
-The class used to represent characters is the Player class, which contains an Avatar class. The Avatar class has different nodes that contain its properties: Modifiers, Manipulators, UnitBehavior, Skills, Equipment, and UnitContainer.
+The class used to represent characters is the Player class, followed by an Avatar class. The Avatar class has different nodes that contain its properties: Modifiers, Manipulators, UnitBehavior, Skills, Equipment, and UnitContainer.
 
-Packet structure:
+Putting everything together, here's what a packet looks like for sending a serialized character:
+  1. [2] ChannelType (0403)
+  2. [1] Unknown
+  3. [4] Character ID, big-endian
+  4. Serialized Player object
+    1. Native class: Player
+    2. GCObject: Player
+  5. String of unknown purpose
+  6. String of unknown purpose
+  7. [8] Unknown
+  8. Serialized Avatar object
+    1. Native class: Avatar
+    2. 6 nodes
+      * Modifiers
+      * Manipulators
+      * UnitBehavior
+        * GCObject: DefaultBehaviorObject
+      * Skills
+      * Equipment
+      * UnitContainer
+    2. GCObject: FighterMale
+      * Property: Skin
+      * Property: Face
+      * Property: FaceFeature
+      * Property: Hair
+      * Property: HairColor
+      * Property: TotalWorldTime
+      * Property: LastKnownQueueLevel
+      * Property: HasBlingGnome
+  9. [1] Unknown
+  10. [4] Unknown
 
 # Character creation
 Used by the server to tell the client to enter the character creation screen.
