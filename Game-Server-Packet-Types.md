@@ -39,6 +39,9 @@ Packet 4 is uncompressed, and is structured as follows:
 # Packet Types
 The following packet types have been discovered in the game client:
 
+## Type 01
+TODO
+
 ## Type 02
 Uses Packet4
 
