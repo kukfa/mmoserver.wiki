@@ -84,6 +84,8 @@ Native classes can contain Nodes that hold information about the class. These no
 
 Similarly, GCobjects contain Properties that hold information as well (e.g. hair color). However, these Properties are not classes and do not need to be serialized as such. They usually have a 4-byte field for the value of the given Property.
 
+In serialization version 2D, 4-byte hashes are used as identifiers for many different things (native classes, GCobjects, Nodes, etc.). The function in the game client that performs the hashing is the String::HashString function. The exact algorithm has not been identified or reconstructed in a high-level program, but hashes can be calculated by triggering the function with your desired string as a parameter, and observing the value in the EAX register before the function returns (this is the hash). The actual identifiers for these various things are the hashed version of their name (e.g. Hash(Player) maps to Player).
+
 The class used to represent characters is the Player class, which contains an Avatar class. The Avatar class has different nodes that contain its properties: Modifiers, Manipulators, UnitBehavior, Skills, Equipment, and UnitContainer.
 
 Packet structure:
