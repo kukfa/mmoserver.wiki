@@ -64,7 +64,23 @@ Packet structure:
 
 
 # GotCharacter
-Used by both the client and server.
+Used by both the client and server for transferring character info. The client will send its version of the packet first, which is followed by the server sending its version of the packet in response.
+
+## Sent by client
+Used to request character data.
+
+Packet structure:
+  1. ChannelType [0403]
+    * No additional data
+
+## Sent by server
+Used to send the player's characters in serialized form.
+
+The serialization process sends a character by sending representations of the different [programming] objects that combine to form the character. These objects (instances of programming classes) contain bits of information about the character being sent. The objects being serialized can contain other objects within them.
+
+The class used to represent characters is the Player class, which contains an Avatar class. The Avatar class has different nodes that contain its properties: Modifiers, Manipulators, UnitBehavior, Skills, Equipment, and UnitContainer.
+
+Packet structure:
 
 # Character creation
 Used by the server to tell the client to enter the character creation screen.
