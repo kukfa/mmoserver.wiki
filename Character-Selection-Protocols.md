@@ -33,14 +33,42 @@ Structure:
 Sent by both sides to initiate the character selection process. Must be sent before any of the other character selection packets.
 
 Structure:
-  * No additional data necessary (just send ChannelType)
+  1. [2] ChannelType (0400)
+    * No additional data necessary (just send ChannelType)
 
 # Disconnected
 Structure:
-  * No additional data necessary (just send ChannelType)
+  1. [2] ChannelType (0401)
+    * No additional data necessary (just send ChannelType)
 
 # CharacterCreated
+Sent by both the client and server when creating a character. The client will send its version of the packet first, then expects the server's version of the packet in response.
+
+## Sent by client
+Sent after the player presses the Accept button in the character creation screen. Contains a brief amount of information about the character that was created, which is used to reconstruct the character object on the server side.
+
+Packet structure:
+  1. [2] ChannelType (0402)
+  2. [Varies] Character name in ASCII, followed by a null-byte at the end
+  3. [Varies] Class of character that was created, in the form of "avatar.classes.ClassGender"
+    * e.g. avatar.classes.FighterMale
+  4. [6] Individual bytes signifying the character design choices made by the player:
+    * [1] ??? (outside of player's control)
+    * [1] ??? (outside of player's control)
+    * [1] Face
+    * [1] ??? (outside of player's control)
+    * [1] Hair
+    * [1] Hair color
+
+## Sent by server
+
 
 # GotCharacter
+Used by both the client and server.
 
 # Character creation
+Used by the server to tell the client to enter the character creation screen.
+
+Structure:
+  1. [2] ChannelType (0404)
+    * No additional data necessary (just send ChannelType)
