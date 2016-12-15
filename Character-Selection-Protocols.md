@@ -78,6 +78,12 @@ Used to send the player's characters in serialized form.
 
 The serialization process sends a character by sending representations of the different [programming] objects that combine to form the character. These objects (instances of programming classes) contain bits of information about the character being sent. The objects being serialized can contain other objects within them.
 
+Objects contain certain information (can be thought of as metadata) that allows the client to recognize and process them. This information includes a version number (the version of the serialization scheme being used; 0x2D is the latest), a 'native class' (visually, the name before the '::' in the game client's symbols), and a 'GCobject' (which is believed to inherit from the native class). Often the native class and the GCobject will be the same thing.
+
+Native classes can contain Nodes that hold information about the class. These nodes are native classes themselves, and need to be serialized as such (including GCobjects).
+
+Similarly, GCobjects contain Properties that hold information as well (e.g. hair color). However, these Properties are not classes and do not need to be serialized as such. They usually have a 4-byte field for the value of the given Property.
+
 The class used to represent characters is the Player class, which contains an Avatar class. The Avatar class has different nodes that contain its properties: Modifiers, Manipulators, UnitBehavior, Skills, Equipment, and UnitContainer.
 
 Packet structure:
