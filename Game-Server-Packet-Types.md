@@ -145,8 +145,8 @@ Uses ZlibPacket3
 
 Valid ChannelTypes:
   * 04: Unknown
-  * 06: Unknown
-  * 07: Unknown
+  * 06: ChatClient
+  * 07: ClientEntityManager
   * 09: Unknown
   * 0a: TradeRequested
   * 0d: Load into zone
