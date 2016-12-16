@@ -47,12 +47,13 @@ Uses Packet4
 
 Valid ChannelTypes:
   * 03: Unknown
-  * 04 followed by 00: Connected
-  * 04 followed by 01: Disconnected
-  * 04 followed by 02: CharacterCreated
-  * 04 followed by 03: GotCharacter
-  * 04 followed by 04: Character Creation
-  * 04 followed by 05: ?? (sends 0900 packet)
+  * 04: CharacterManagerClient
+    * Followed by 00: Connected
+    * Followed by 01: Disconnected
+    * Followed by 02: CharacterCreated
+    * Followed by 03: GotCharacter
+    * Followed by 04: Character Creation
+    * Followed by 05: ?? (sends 0900 packet)
   * 06: Unknown
   * 07: Unknown
   * 09: Unknown
@@ -147,6 +148,15 @@ Valid ChannelTypes:
   * 04: Unknown
   * 06: ChatClient
   * 07: ClientEntityManager
+    * Followed by 01: EntityCreate
+    * Followed by 02: EntityInit
+    * Followed by 03: EntityUpdate
+    * Followed by 05: EntityRemove
+    * Followed by 07: Message
+    * Followed by 08: EntityCreateInit
+    * Followed by 0c: Message (different than 7?)
+    * Followed by 0d: Message (different than 7?)
+    * (Tested through 0f)
   * 09: Unknown
   * 0a: TradeRequested
   * 0d: Load into zone
