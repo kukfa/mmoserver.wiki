@@ -152,10 +152,10 @@ Valid ChannelTypes:
     * Followed by 02: EntityInit
     * Followed by 03: EntityUpdate
     * Followed by 05: EntityRemove
-    * Followed by 07: Message
+    * Followed by 07: Error?
     * Followed by 08: EntityCreateInit
-    * Followed by 0c: Message (different than 7?)
-    * Followed by 0d: Message (different than 7?)
+    * Followed by 0c: RandomSeed
+    * Followed by 0d: Interval
     * (Tested through 0f)
   * 09: Unknown
   * 0a: TradeRequested
