@@ -156,7 +156,12 @@ Valid ChannelTypes:
     * Followed by 08: EntityCreateInit
     * Followed by 0c: RandomSeed
     * Followed by 0d: Interval
-    * (Tested through 0f)
+    * Followed by 14: Reset
+    * Followed by 15: ClearEntityManager
+    * Followed by 1e: ClearSubEntities
+    * Followed by 1f: InitSubEntities
+    * Followed by 20: InitSubEntity
+    * (Tested through 22)
   * 09: Unknown
   * 0a: TradeRequested
   * 0d: Load into zone
