@@ -152,6 +152,7 @@ Valid ChannelTypes:
     * Followed by 02: EntityInit
     * Followed by 03: EntityUpdate
     * Followed by 05: EntityRemove
+    * Followed by 06: End packet
     * Followed by 07: Error?
     * Followed by 08: EntityCreateInit
     * Followed by 0c: RandomSeed
@@ -161,7 +162,11 @@ Valid ChannelTypes:
     * Followed by 1e: ClearSubEntities
     * Followed by 1f: InitSubEntities
     * Followed by 20: InitSubEntity
-    * (Tested through 22)
+    * Followed by 32: ComponentCreate
+    * Followed by 33: ComponentInit
+    * Followed by 35: ComponentUpdate
+    * Followed by 36: UpdateComponent
+    * Followed by 46: Connected
   * 09: Unknown
   * 0a: TradeRequested
   * 0d: Load into zone
