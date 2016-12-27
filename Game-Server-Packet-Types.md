@@ -48,9 +48,17 @@ Uses Packet4
 Valid ChannelTypes:
   * 03: UserManagerClient
     * Followed by 00: Connected
-    * Followed by 00: Connected
-    * Followed by 00: Connected
-    * Followed by 00: Connected
+    * Followed by 01: Rosters
+    * Followed by 02: AddContact
+    * Followed by 03: RemoveContact
+    * Followed by 04: AddIgnore
+    * Followed by 05: RemoveIgnore
+    * Followed by 06: RosterNotify
+    * Followed by 07: RosterPropertyChanged
+    * Followed by 08: RostersWritable
+    * Followed by 09: Users
+    * Followed by 0A: UserListEvent
+    * Followed by 0B: FriendsPublicity
   * 04: CharacterManagerClient
     * Followed by 00: Connected
     * Followed by 01: Disconnected
