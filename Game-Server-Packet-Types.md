@@ -46,7 +46,11 @@ TODO
 Uses Packet4
 
 Valid ChannelTypes:
-  * 03: Unknown
+  * 03: UserManagerClient
+    * Followed by 00: Connected
+    * Followed by 00: Connected
+    * Followed by 00: Connected
+    * Followed by 00: Connected
   * 04: CharacterManagerClient
     * Followed by 00: Connected
     * Followed by 01: Disconnected
