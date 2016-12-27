@@ -66,9 +66,9 @@ Valid ChannelTypes:
     * Followed by 03: GotCharacter
     * Followed by 04: Character Creation
     * Followed by 05: ?? (sends 0900 packet)
-  * 06: Unknown
+  * 06: ChatClient
   * 07: Unknown
-  * 09: Unknown
+  * 09: GroupClient
   * 0a: TradeRequested
   * 0d: Load into zone
 
