@@ -67,7 +67,7 @@ Valid ChannelTypes:
     * Followed by 04: Character Creation
     * Followed by 05: ?? (sends 0900 packet)
   * 06: ChatClient
-  * 07: Unknown
+  * 07: ClientEntityManager
   * 09: GroupClient
   * 0a: TradeRequested
   * 0d: Load into zone
