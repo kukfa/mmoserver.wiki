@@ -69,6 +69,10 @@ Valid ChannelTypes:
   * 06: ChatClient
   * 07: ClientEntityManager
   * 09: GroupClient
+    * Followed by 00: Connected
+    * Followed by 00: Connected
+    * Followed by 00: Connected
+    * Followed by 00: Connected
   * 0a: TradeRequested
   * 0d: Load into zone
 
