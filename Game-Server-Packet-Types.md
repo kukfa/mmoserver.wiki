@@ -96,7 +96,7 @@ Valid ChannelTypes:
     * Followed by 56: Error (can't goto player)
     * Followed by 57: Nothing
   * 0a: TradeRequested
-  * 0d: Load into zone
+  * 0d: ZoneClient
 
 Structure:
   1. [3] Unknown data
