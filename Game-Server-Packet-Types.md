@@ -69,10 +69,32 @@ Valid ChannelTypes:
   * 06: ChatClient
   * 07: ClientEntityManager
   * 09: GroupClient
-    * Followed by 00: Connected
-    * Followed by 00: Connected
-    * Followed by 00: Connected
-    * Followed by 00: Connected
+    * Followed by 30: Connected
+    * Followed by 32: Invitation
+    * Followed by 33: Unvitation
+    * Followed by 34: InviteResult
+    * Followed by 35: UserChangedGroup
+    * Followed by 42: AddUser
+    * Followed by 43: RemoveUser
+    * Followed by 44: SetLeader
+    * Followed by 45: ChangedUserLevel
+    * Followed by 47: ChangedDesiredPublicity
+    * Followed by 48: ChangedFindMode
+    * Followed by 49: MemberDisconnected
+    * Followed by 4A: MemberReconnected
+    * Followed by 4B: MemberHealthManaChange
+    * Followed by 4C: UserChangedZone
+    * Followed by 4D: ChangedInviteMode
+    * Followed by 4E: ChangedPVPStatus
+    * Followed by 4F: ReadPVPDuelStatus
+    * Followed by 50: JoinTalkbackGroup
+    * Followed by 51: EnterPVPZoneBailed
+    * Followed by 52: EnterPVPQueueYellow
+    * Followed by 53: AutoJoinError
+    * Followed by 54: EnterPVPQueueDisconnected
+    * Followed by 55: MonsterDifficultySet
+    * Followed by 56: Error (can't goto player)
+    * Followed by 57: Nothing
   * 0a: TradeRequested
   * 0d: Load into zone
 
