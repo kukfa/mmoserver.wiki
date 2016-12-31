@@ -97,6 +97,7 @@ Valid ChannelTypes:
     * Followed by 57: Nothing
   * 0a: TradeRequested
   * 0d: ZoneClient
+  * 0f: PosseClient
 
 Structure:
   1. [3] Unknown data
