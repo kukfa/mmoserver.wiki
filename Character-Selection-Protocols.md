@@ -21,13 +21,21 @@ Typical packet sequence:
     * Disconnect, to cancel
 
 # Init
-Two separate packets that are sent before any other character selection packets. Its purpose is believed to be for 'authorizing' the client's connection.
+Two separate packets that are sent before any other character selection packets. The first packet is for 'authorizing' the client's connection to the gameserver. The second packet is for connecting the client via DFCMessageClient (see log message: "DFCMessageClient::processConnected Client(1.50) is now connected.").
 
 Structure:
-  1. [Packet08](https://github.com/kukfa/mmoserver/wiki/Game-Server-Packet-Types#type-08)
-    * Data: 03 followed by random data (I use 0xBAADF00D)
+  1. [Packet02](https://github.com/kukfa/mmoserver/wiki/Game-Server-Packet-Types#type-02)
+    * Data: 03
+    * This can actually be any packet type (?), as long as an 03 is sent as the packet's data
   2. [Packet02] (https://github.com/kukfa/mmoserver/wiki/Game-Server-Packet-Types#type-02)
-    * Data: 000300 (This is the 'unknown data' at the beginning, not the channel data)
+    * Data: 00 03 00 01 32 00 (This is the 'unknown data' at the beginning, not the channel data)
+      * If the first byte is not 00, the client attempts to queue the message up as if it were a regular DFCMessage
+      * If second byte is 03 -> DFCMessageClient::processConnected
+      * If second byte is 04 -> DFCMessageClient::processDisconnected
+      * The fourth byte is the number before the period in the log file (i.e. the 1 in 1.50)
+        * Actual purpose unknown, just mimicking log files at this point
+      * The fifth and sixth bytes are the number after the period in the log file, in little-endian order (i.e. the 50 in 1.50)
+        * Actual purpose unknown, just mimicking log files at this point
 
 # Connected
 Sent by both sides to initiate the character selection process. Must be sent before any of the other character selection packets.
