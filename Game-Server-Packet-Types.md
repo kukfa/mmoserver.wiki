@@ -123,7 +123,11 @@ Valid ChannelTypes:
   * 0f: PosseClient
 
 Structure:
-  1. [3] Unknown data
+  1. [3] "Numbering" bytes
+    * In the log file, a certain numbering scheme is used (e.g. 1.50)
+      * Example: "DFCMessageClient::processConnected Client(1.50) is now connected."
+    * The first byte is the number before the period
+    * The second and third bytes are the number after the period, in little-endian order
   2. [1] ChannelType
   3. [Variable] Channel data
 
