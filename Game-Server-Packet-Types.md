@@ -68,6 +68,25 @@ Valid ChannelTypes:
     * Followed by 05: ?? (sends 0900 packet)
   * 06: ChatClient
   * 07: ClientEntityManager
+    * Followed by 01: EntityCreate
+    * Followed by 02: EntityInit
+    * Followed by 03: EntityUpdate
+    * Followed by 05: EntityRemove
+    * Followed by 06: End packet
+    * Followed by 07: Error?
+    * Followed by 08: EntityCreateInit
+    * Followed by 0c: RandomSeed
+    * Followed by 0d: Interval
+    * Followed by 14: Reset
+    * Followed by 15: ClearEntityManager
+    * Followed by 1e: ClearSubEntities
+    * Followed by 1f: InitSubEntities
+    * Followed by 20: InitSubEntity
+    * Followed by 32: ComponentCreate
+    * Followed by 33: ComponentInit
+    * Followed by 35: ComponentUpdate
+    * Followed by 36: UpdateComponent
+    * Followed by 46: Connected
   * 09: GroupClient
     * Followed by 30: Connected
     * Followed by 32: Invitation
@@ -97,6 +116,10 @@ Valid ChannelTypes:
     * Followed by 57: Nothing
   * 0a: TradeRequested
   * 0d: ZoneClient
+    * Followed by 00: Connected
+    * Followed by 01: Ready
+    * Followed by 02: Disconnected
+    * Followed by 05: InstanceCount
   * 0f: PosseClient
 
 Structure:
@@ -187,25 +210,6 @@ Valid ChannelTypes:
   * 04: Unknown
   * 06: ChatClient
   * 07: ClientEntityManager
-    * Followed by 01: EntityCreate
-    * Followed by 02: EntityInit
-    * Followed by 03: EntityUpdate
-    * Followed by 05: EntityRemove
-    * Followed by 06: End packet
-    * Followed by 07: Error?
-    * Followed by 08: EntityCreateInit
-    * Followed by 0c: RandomSeed
-    * Followed by 0d: Interval
-    * Followed by 14: Reset
-    * Followed by 15: ClearEntityManager
-    * Followed by 1e: ClearSubEntities
-    * Followed by 1f: InitSubEntities
-    * Followed by 20: InitSubEntity
-    * Followed by 32: ComponentCreate
-    * Followed by 33: ComponentInit
-    * Followed by 35: ComponentUpdate
-    * Followed by 36: UpdateComponent
-    * Followed by 46: Connected
   * 09: Unknown
   * 0a: TradeRequested
   * 0d: Load into zone
