@@ -30,8 +30,9 @@ Structure:
   2. [Packet02] (https://github.com/kukfa/mmoserver/wiki/Game-Server-Packet-Types#type-02)
     * Data: 00 03 00 01 32 00 (This is the 'unknown data' at the beginning, not the channel data)
       * If the first byte is not 00, the client attempts to queue the message up as if it were a regular DFCMessage
-      * If second byte is 03 -> DFCMessageClient::processConnected
-      * If second byte is 04 -> DFCMessageClient::processDisconnected
+      * The next 2 bytes form a single 2-byte value, in little-endian order
+        * If the value is 03 -> DFCMessageClient::processConnected
+        * If the value is 04 -> DFCMessageClient::processDisconnected
       * The fourth byte is the number before the period in the log file (i.e. the 1 in 1.50)
         * Actual purpose unknown, just mimicking log files at this point
       * The fifth and sixth bytes are the number after the period in the log file, in little-endian order (i.e. the 50 in 1.50)
