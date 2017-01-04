@@ -112,7 +112,7 @@ The class used to represent characters is the Player class, followed by an Avata
 
 Putting everything together, here's what a packet looks like for sending a serialized character:
   1. [2] ChannelType (0403)
-  2. [1] Unknown
+  2. [1] Number of characters being sent
   3. [4] Character ID, big-endian
   4. Serialized Player object
     1. Native class: Player
