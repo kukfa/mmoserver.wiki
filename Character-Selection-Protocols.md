@@ -98,15 +98,16 @@ In serialization version 2D, 4-byte hashes are used as identifiers for many diff
 A class is serialized as follows (DFCInputStream::readObject):
   1. [1] Version (2D)
   2. [4] Native class identifier, little-endian
-  3. [5] Unknown
+  3. [4] Unknown
+  4. [1] Unknown
   4. [4] Number of nodes to read, little-endian (DFCNode::readObject)
     * Entire serialized node classes are inserted here
     * If nodes are included, add 00 after all nodes have been serialized
   5. [4] GCObject identifier, little-endian (GCObject::readObject)
   6. [4] GCObject property identifier, little-endian (GCObject::readObject)
-    * This is all 0's if no properties (and disregard #7)
+    * This is all 0's if no properties (and disregard #8)
   7. [4] GCObject property value, little-endian (GCObject::readObject)
-  * Repeat 6 and 7 for all properties
+  * Repeat 7 and 8 for all properties
 
 The class used to represent characters is the Player class, followed by an Avatar class. The Avatar class has different nodes that contain its properties: Modifiers, Manipulators, UnitBehavior, Skills, Equipment, and UnitContainer.
 
