@@ -140,7 +140,12 @@ Putting everything together, here's what a packet looks like for sending a seria
       * Property: LastKnownQueueLevel
       * Property: HasBlingGnome
   9. [1] Unknown
-  10. [4] Unknown
+  10. [1] Unknown (PlayerPreferences::ReadDataFromDisk)
+  11. String: Difficulty setting (PlayerPreferences::ReadDataFromDisk)
+    * Normal, Formidable, Extreme, Insane
+  12. [1] Unknown (PlayerPreferences::ReadDataFromDisk)
+  13. [1] Unknown (PlayerPreferences::ReadDataFromDisk)
+  14. [4] Unknown (Player::readObject)
 
 # Character creation
 Used by the server to tell the client to enter the character creation screen.
