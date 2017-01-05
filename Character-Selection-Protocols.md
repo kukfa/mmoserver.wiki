@@ -95,17 +95,17 @@ Similarly, GCobjects contain Properties that hold information as well (e.g. hair
 
 In serialization version 2D, 4-byte hashes are used as identifiers for many different things (native classes, GCobjects, Nodes, etc.). The function in the game client that performs the hashing is the String::HashString function. The exact algorithm has not been identified or reconstructed in a high-level program, but hashes can be calculated by triggering the function with your desired string as a parameter, and observing the value in the EAX register before the function returns (this is the hash). The actual identifiers for these various things are the hashed version of their name (e.g. Hash(Player) maps to Player).
 
-A class is serialized as follows:
+A class is serialized as follows (DFCInputStream::readObject):
   1. [1] Version (2D)
   2. [4] Native class identifier, little-endian
   3. [5] Unknown
-  4. [4] Number of nodes to read, little-endian
+  4. [4] Number of nodes to read, little-endian (DFCNode::readObject)
     * Entire serialized node classes are inserted here
   5. [1] 00
-  5. [4] GCObject identifier, little-endian
-  6. [4] GCObject property identifier, little-endian
-    * This is all 0's if no properties
-  7. [4] GCObject property value, little-endian
+  5. [4] GCObject identifier, little-endian (GCObject::readObject)
+  6. [4] GCObject property identifier, little-endian (GCObject::readObject)
+    * This is all 0's if no properties (and disregard #8)
+  7. [4] GCObject property value, little-endian (GCObject::readObject)
   * Repeat 7 and 8 for all properties
 
 The class used to represent characters is the Player class, followed by an Avatar class. The Avatar class has different nodes that contain its properties: Modifiers, Manipulators, UnitBehavior, Skills, Equipment, and UnitContainer.
