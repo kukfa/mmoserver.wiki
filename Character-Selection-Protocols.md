@@ -99,7 +99,7 @@ A class is serialized as follows (DFCInputStream::readObject):
   1. [1] Version (2D)
   2. [4] Native class identifier, little-endian
   3. [4] Unknown
-  4. [1] Unknown
+  4. String (unknown)
   4. [4] Number of nodes to read, little-endian (DFCNode::readObject)
     * Entire serialized node classes are inserted here
     * If nodes are included, add 00 after all nodes have been serialized
