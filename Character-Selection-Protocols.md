@@ -120,7 +120,8 @@ Putting everything together, here's what a packet looks like for sending a seria
     2. GCObject: Player
   5. String of unknown purpose
   6. String of unknown purpose
-  7. [8] Unknown
+  7. [4] Unknown
+  7. [4] Unknown
   8. Serialized Avatar object
     1. Native class: Avatar
     2. 6 nodes
