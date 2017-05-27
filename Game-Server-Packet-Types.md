@@ -65,7 +65,7 @@ Valid ChannelTypes:
     * Followed by 02: CharacterCreated
     * Followed by 03: GotCharacter
     * Followed by 04: Character Creation
-    * Followed by 05: ?? (sends 0900 packet)
+    * Followed by 05: Select Character
   * 06: ChatClient
   * 07: ClientEntityManager
     * Followed by 01: EntityCreate
