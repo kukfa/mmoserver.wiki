@@ -180,6 +180,8 @@ The Channel Types (and their 1-byte identifiers) are as follows, with their asso
   2. [C] [0a] 01 + first 4 bytes of session key + 00
   3. [S] [0a] 03
       * Authorizes the client's connection to the gameserver
+      * DFC Message source address is 0.03 (0x000300)
   4. [S] [0a] (3 byte DFC Message Address)
       * Connects the client's DFCMessageClient and assigns the client a DFC Message Address
+      * DFC Message source address is 0.03 (0x000300)
   5. At this point, components on the client and server can start communicating via Channels. See Use Cases
