@@ -2,7 +2,8 @@ This page is an overview of the custom protocol used to communicate with the gam
 
 # Packet structure
 So far, there are 4 different structures used to send a packet. 3 of these involve compressing the packet data with Zlib at the default compression level.
-*Note: there is still some uncertainty in the packet structures -- these are being actively reverse engineered, and are subject to change.*
+
+*Note: there is still some uncertainty in the packet structures -- these are actively being reverse engineered, and are subject to change.*
 
 ## Zlib Packet 1
 ZlibPacket1 packets are structured as follows:
@@ -38,17 +39,59 @@ This packet format does not use compression, and is structured as follows:
   3. [4] Length of data (little-endian)
   4. [Variable] Packet data
 
-
 # Packet Types
-The following packet types have been discovered in the game client:
+The following packet types are used in the game client. So far, it appears that each packet type uses a specific packet structure.
 
-## Type 01
-TODO
+* Type 01
+    * Uses structure: TODO
+* Type 02
+    * Uses uncompressed structure
+* Type 04
+    * Uses uncompressed structure
+* Type 06
+    * Uses uncompressed structure
+* Type 08
+    * Uses Zlib Packet 1
+* Type 0a
+    * Uses Zlib Packet 3
+* Type 0c
+    * Uses Zlib Packet 2
+* Type 0e
+    * Uses Zlib Packet 1
+* Type 10
+    * Uses uncompressed structure
+* Type 12
+    * Uses Zlib Packet 2
+* Type 14
+    * Uses Zlib Packet 2
+* Type 16
+    * Uses Zlib Packet 2
+* Type 18
+    * Uses Zlib Packet 1
+* Type 1a
+    * Uses Zlib Packet 3
 
-## Type 02
-Uses Packet4
+# Channel Types
+Packets use a 1-byte Channel Type to identify which 'component' of the server they are communicating with. This channel type is the first byte within the packet data (i.e. the portion called "packet data" in the packet structures above). Each component performs a specific role in the game, which collectively allows the game to function. These components and the role they perform are as follows:
 
-Valid ChannelTypes:
+* UserManagerClient
+    * Friends list
+* CharacterManagerClient
+    * Sending, creating, and deleting characters
+* ChatClient
+    * In-game chat
+* ClientEntityManager
+    * Synchronizing game entities from server to client
+* GroupClient
+    * Creating, managing, and disbanding groups/parties
+* TradeClient
+    * In-game trade
+* ZoneClient
+    * Loading in and out of zones
+* PosseClient
+    * Creating, managing, and disbanding posses/guilds
+
+These components map to Channel Types as follows, with their related functions nested underneath:
   * 03: UserManagerClient
     * Followed by 00: Connected
     * Followed by 01: Rosters
@@ -70,6 +113,7 @@ Valid ChannelTypes:
     * Followed by 04: Character Creation
     * Followed by 05: Select Character
   * 06: ChatClient
+    * TODO
   * 07: ClientEntityManager
     * Followed by 01: EntityCreate
     * Followed by 02: EntityInit
@@ -117,111 +161,12 @@ Valid ChannelTypes:
     * Followed by 55: MonsterDifficultySet
     * Followed by 56: Error (can't goto player)
     * Followed by 57: Nothing
-  * 0a: TradeRequested
+  * 0a: TradeClient
+    * TODO
   * 0d: ZoneClient
     * Followed by 00: Connected
     * Followed by 01: Ready
     * Followed by 02: Disconnected
     * Followed by 05: InstanceCount
   * 0f: PosseClient
-
-Structure:
-  1. [3] "Numbering" bytes
-    * In the log file, a certain numbering scheme is used (e.g. 1.50)
-      * Example: "DFCMessageClient::processConnected Client(1.50) is now connected."
-    * The first byte is the number before the period
-    * The second and third bytes are the number after the period, in little-endian order
-  2. [1] ChannelType
-  3. [Variable] Channel data
-
-## Type 04
-Uses Packet4
-
-Structure:
-  * ???
-
-## Type 06
-Uses Packet4
-
-Structure:
-  * ???
-
-## Type 08
-Uses ZlibPacket1
-
-Structure:
-  * ???
-
-## Type 0a
-Uses ZlibPacket3
-
-Valid ChannelTypes:
-  * 03: Unknown
-  * 04: Unknown
-  * 06: Unknown
-  * 07: Unknown
-  * 09: Unknown
-  * 0a: TradeRequested
-  * 0d: Load into zone
-
-Structure:
-  1. [1] ChannelType
-  2. [Variable] Channel data
-
-## Type 0c
-Uses ZlibPacket2
-
-Structure:
-  * ???
-
-## Type 0e
-Uses ZlibPacket1
-
-Structure:
-  * ???
-
-## Type 10
-Uses Packet4
-
-Structure:
-  * ???
-
-## Type 12
-Uses ZlibPacket2
-
-Structure:
-  * ???
-
-## Type 14
-Uses ZlibPacket2
-
-Structure:
-  * ???
-
-## Type 16
-Uses ZlibPacket2
-
-Structure:
-  * ???
-
-## Type 18
-Uses ZlibPacket1
-
-Structure:
-  * ???
-
-## Type 1a
-Uses ZlibPacket3
-
-Valid ChannelTypes:
-  * 04: Unknown
-  * 06: ChatClient
-  * 07: ClientEntityManager
-  * 09: Unknown
-  * 0a: TradeRequested
-  * 0d: Load into zone
-  * 0f: Unknown
-
-Structure:
-  1. [1] ChannelType
-  2. [Variable] Channel data
+    * TODO
