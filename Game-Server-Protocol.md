@@ -170,3 +170,6 @@ These components map to Channel Types as follows, with their related functions n
     * Followed by 05: InstanceCount
   * 0f: PosseClient
     * TODO
+
+# Typical Packet Sequence
+TODO
