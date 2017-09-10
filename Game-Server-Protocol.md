@@ -72,7 +72,7 @@ The following packet types are used in the game client. So far, it appears that 
     * Uses Zlib Packet 3
 
 # Channel Types
-Packets use a 1-byte Channel Type to identify which 'component' of the server they are communicating with. This channel type is the first byte within the packet data (i.e. the portion called "packet data" in the packet structures above). Each component performs a specific role in the game, which collectively allows the game to function. These components and the role they perform are as follows:
+Packets use a 1-byte Channel Type to identify which 'component' of the server they are communicating with. This Channel Type is the first byte within the packet data (i.e. the portion called "packet data" in the packet structures above). Each Channel performs a specific role in the game, which collectively allow the game to function. These Channels and the role they perform are as follows:
 
 * UserManagerClient
     * Friends list
@@ -91,7 +91,9 @@ Packets use a 1-byte Channel Type to identify which 'component' of the server th
 * PosseClient
     * Creating, managing, and disbanding posses/guilds
 
-These components map to Channel Types as follows, with their related functions nested underneath:
+Each Channel has associated processing functions, which perform different tasks for that Channel by processing the incoming packet data. These processing functions also use a 1-byte identifier to determine which processing function should be used to process the packet data. This processing function identifier is located directly after the Channel Type identifier in the packet data.
+
+The Channel Types (and their 1-byte identifiers) are as follows, with their associated processing functions (and 1-byte identifiers) nested underneath:
   * 03: UserManagerClient
     * Followed by 00: Connected
     * Followed by 01: Rosters
