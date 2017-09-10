@@ -171,5 +171,13 @@ These components map to Channel Types as follows, with their related functions n
   * 0f: PosseClient
     * TODO
 
-# Typical Packet Sequence
-TODO
+# Initial Packet Sequence
+
+[Sender] [PacketType] Packet data
+  1. (Client connects to game server)
+  2. [C] [0a] 01 + first 4 bytes of session key + 00
+  3. [S] [0a] 03
+      * Authorizes the client's connection to the gameserver
+  4. [S] [0a] (3 byte DFC Message Address)
+      * Connects the client's DFCMessageClient and assigns the client a DFC Message Address
+  5. At this point, components on the client and server can start communicating via Channels. See Use Cases
