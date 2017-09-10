@@ -33,3 +33,6 @@ DFC Objects are serialized as follows:
 9. [Variable depending on value type] Property value (repeated for each Property)
 10. [4] 4 * 0x00 (signifies end of Object)
 11. [Variable] Additional data, if any. Some DFC Objects (such as Player) read in additional data after the DFC Object when they're being serialized
+
+# DFC Message
+TODO - Address format
